@@ -1,0 +1,40 @@
+PASS=6 FAIL=0 주의=0
+
+[
+  {
+    "id": "TC1",
+    "name": "정상 플로우 start→next→submit→report",
+    "verdict": "PASS",
+    "detail": "gateway질문=4, char=새벽 3시 유레카형, 확신도=83%, 분포=8, 분야=3, 누락필드=[], 빈값=[]"
+  },
+  {
+    "id": "TC2",
+    "name": "게이트웨이 4개 미만 submit→422",
+    "verdict": "PASS",
+    "detail": "status=422, body={\"detail\":\"게이트웨이 4개 축을 모두 답해야 합니다.\"}"
+  },
+  {
+    "id": "TC3",
+    "name": "없는 session_token report→404",
+    "verdict": "PASS",
+    "detail": "status=404, body={\"detail\":\"결과를 찾을 수 없습니다.\"}"
+  },
+  {
+    "id": "TC4",
+    "name": "잘못된 body next/submit→4xx",
+    "verdict": "PASS",
+    "detail": "next(no gw)=422, submit(empty)=422, next(bad type)=422"
+  },
+  {
+    "id": "TC6",
+    "name": "결정론(동일입력 3회 동일결과)",
+    "verdict": "PASS",
+    "detail": "char/score/certainty 3회: [('C1', 0.8278), ('C1', 0.8278), ('C1', 0.8278)]"
+  },
+  {
+    "id": "TC7",
+    "name": "경계 확신도(모든축B+번갈아)",
+    "verdict": "PASS",
+    "detail": "확신도=27.5% (<60? True), top1=27.5% top2=27.5% gap=0.0%p (접전? True)"
+  }
+]

@@ -1,0 +1,2 @@
+[연결불가 URL] generate_report -> None => PASS(None)
+[비200 응답(404)] generate_report -> None => PASS(None)
